@@ -60,7 +60,8 @@ it('tells an agent to choose the nonce of every AJAX action, and what happens wh
         ->toContain('Say how every `#[Ajax]` action is protected (pollora/ajax 1.2+)')
         ->toContain('`nonce: true` verifies a nonce')
         ->toContain('`nonce: false` turns it off on purpose')
-        ->toContain('the next major version of `pollora/ajax` verifies a nonce by default')
+        ->toContain('unless `pollora.ajax.nonce_by_default` is `true`')
+        ->not->toContain('next major version of `pollora/ajax`')
         ->toContain('Never leave an action open to guests without deciding');
 });
 
@@ -73,7 +74,8 @@ it('documents the nonce of an AJAX action in the REST and AJAX skill', function 
         ->toContain('pollora_ajax_invalid_nonce')
         ->toContain('wp_create_nonce(\'subscribe\')')
         ->toContain('->requireNonce()')
-        ->toContain('The next major version of `pollora/ajax` verifies a nonce by default')
+        ->toContain('verified like `true` when `pollora.ajax.nonce_by_default` is `true`')
+        ->not->toContain('next major version of `pollora/ajax`')
         ->not->toContain("check_ajax_referer('newsletter')");
 });
 
