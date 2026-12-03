@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-03
+
+### Fixed
+
+- The core guidelines and the REST and AJAX skill no longer announce a future major version of `pollora/ajax`: 2.0 is out. They say that an action which chose no nonce runs unchecked in a Pollora project unless `pollora.ajax.nonce_by_default` is `true`.
+
 ## [1.9.2] - 2026-11-27
 
 ### Changed

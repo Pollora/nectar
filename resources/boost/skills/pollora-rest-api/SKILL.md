@@ -195,7 +195,7 @@ The `nonce` parameter:
 | `true` | Verifies a nonce named after the action before the method runs. A request without a valid one gets a 403 (`pollora_ajax_invalid_nonce`) and the method does not run |
 | `'notes_form'` | Verifies the nonce of that name |
 | `false` | No nonce, on purpose (a public beacon, a webhook that signs its own requests) |
-| not given | Not chosen yet: the action runs **without a check** and WordPress is told (`_doing_it_wrong()`, visible with `WP_DEBUG`). The next major version of `pollora/ajax` verifies a nonce by default |
+| not given | Depends on the project: verified like `true` when `pollora.ajax.nonce_by_default` is `true` (`config/pollora/ajax.php`, set by the skeleton from 13.45.0). Otherwise the action runs **without a check** and WordPress is told (`_doing_it_wrong()`, visible with `WP_DEBUG`) |
 
 The page creates the nonce for the same name, `wp_create_nonce('subscribe')`, and sends it in the `_ajax_nonce` field. Always choose `true` or `false` when you write an action: never leave it out, and never write `nonce: false` for an action that changes data without another protection. A guest's nonce is tied to no user and a cached page can serve an old one, so prefer another protection for an action open to guests. A `check_ajax_referer()` call in a method that declares `nonce: true` is redundant; a method that verifies the nonce by hand says `nonce: false`, so that Pollora does not report it.
 
