@@ -180,3 +180,8 @@ When available, use the `pollora-nectar` MCP server for live introspection:
 - `modules_info` — Installed Laravel Modules
 - `scheduled_events` — Scheduled events, their driver, what is left to migrate, late events
 - `wp_option` — Read WordPress options (refuses secret-looking names such as passwords, tokens, API keys and salts, and masks secret-looking sub-keys; never try to get around it: the owner allows a safe option by its exact name in `wp_option.allow` of `config/nectar.php`)
+- `abilities_info` — Abilities API abilities, their schemas and the `#[Ability]` classes, without running any
+- `pollora_doctor` — The `pollora:doctor` report (console checks), with the fix for each finding
+- `blocks_info` — Blocks of the theme, plugins and modules, and whether each is registered
+- `meta_info` — Typed meta declared with `#[Meta]`, and refused declarations
+- `roles_info` — Roles as the code makes them, and how the database differs; never writes

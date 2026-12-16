@@ -221,3 +221,39 @@ if (! function_exists('get_taxonomies')) {
         return $taxonomies;
     }
 }
+
+if (! function_exists('did_action')) {
+    function did_action(string $hook): int
+    {
+        return $GLOBALS['nectar_test_did_init'] ?? 1;
+    }
+}
+
+if (! function_exists('wp_get_abilities')) {
+    function wp_get_abilities(): array
+    {
+        return $GLOBALS['nectar_test_abilities'] ?? [];
+    }
+}
+
+if (! function_exists('wp_roles')) {
+    function wp_roles(): object
+    {
+        return (object) ['roles' => $GLOBALS['nectar_test_roles'] ?? []];
+    }
+}
+
+if (! class_exists('WP_Block_Type_Registry')) {
+    class WP_Block_Type_Registry
+    {
+        public static function get_instance(): self
+        {
+            return new self;
+        }
+
+        public function is_registered(string $name): bool
+        {
+            return in_array($name, $GLOBALS['nectar_test_blocks'] ?? [], true);
+        }
+    }
+}

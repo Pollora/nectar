@@ -49,7 +49,7 @@ php artisan boost:update
 |---------|-------------|
 | **AI Guidelines** | Pollora architecture, PHP attributes, WordPress routing, Blade theming — injected into your agent's context via Boost |
 | **12 Agent Skills** | On-demand knowledge for post types, taxonomies, typed meta, roles, theming, hooks, blocks and Block Bindings, REST API and AJAX, scheduling, modules, and abilities |
-| **10 MCP Tools** | Live introspection of your WordPress & Pollora environment directly from your AI agent |
+| **16 MCP Tools** | Live introspection of your WordPress & Pollora environment directly from your AI agent |
 | **Upgrade Prompts** | Step-by-step MCP prompts for upgrading between Pollora versions (12 → 13, 13.x → 13.32 and later) |
 
 ## MCP Server
@@ -90,6 +90,15 @@ Or register it in your `.mcp.json`:
 | `modules_info` | Installed Laravel Modules with status |
 | `scheduled_events` | Scheduled events with the driver that keeps each (WP-Cron, Action Scheduler, Laravel queue), events left to migrate, late events, recent failures |
 | `wp_option` | Read a WordPress option by key. Options whose name looks like a secret (password, secret, token, API key, private key, salt, auth, credential, license) and the WordPress security keys are refused, and such sub-keys inside an array option are shown as `[masqué]`. Allow a safe option by its exact name in `wp_option.allow` (`config/nectar.php`) |
+| `abilities_info` | Abilities API abilities with their schemas and annotations, the `#[Ability]` class of each, and the declared ones WordPress did not register. No ability or permission callback is run |
+| `pollora_doctor` | The report of `pollora:doctor`: known silent failures, what proves each and how to fix it (console checks; the others are in Site Health). Framework 13.34+ |
+| `blocks_info` | Blocks shipped by the active theme, Pollora plugins and Laravel modules, and whether WordPress registered each. Framework 13.34+ |
+| `meta_info` | The `#[Meta]` schemas of `pollora:meta:list` and the refused declarations. Framework 13.35+ |
+| `roles_info` | The roles of `pollora:roles:list` (origin, numbers of capabilities and users) and the dry run of `pollora:roles:dump`. Never writes. Framework 13.35+ |
+
+A tool whose service the installed framework does not have answers `"available": false` with the version it needs.
+
+`pollora_doctor`, `meta_info`, `roles_info`, `blocks_info` and `abilities_info` mask secrets before they answer: the values the application holds under a secret-looking name, credentials in URLs and `password=...` pairs are shown as `[masqué]`. This is a safety net for free text, not a proof: values shorter than six characters and secrets the application does not know by such a name are not recognised.
 
 ## AI Guidelines
 
