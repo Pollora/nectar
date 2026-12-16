@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Five read-only MCP tools: `abilities_info`, `pollora_doctor`, `blocks_info`, `meta_info` and `roles_info`. They read what the framework's own commands and services report, answer `"available": false` when the installed framework lacks the service (`blocks_info` and `pollora_doctor` need 13.34, `meta_info` and `roles_info` 13.35, `abilities_info` WordPress 6.9), never write and never run an ability. Secrets quoted in what they relay are masked.
+
 ## [1.9.3] - 2026-12-03
 
 ### Fixed

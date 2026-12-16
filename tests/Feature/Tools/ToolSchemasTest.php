@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
+use Pollora\Nectar\Mcp\Tools\AbilitiesInfo;
 use Pollora\Nectar\Mcp\Tools\DiscoveredComponents;
 use Pollora\Nectar\Mcp\Tools\PostTypesInfo;
 use Pollora\Nectar\Mcp\Tools\RegisteredHooks;
@@ -21,4 +22,5 @@ it('declares the arguments each tool accepts', function (string $tool, array $ar
     'components' => [DiscoveredComponents::class, ['type']],
     'scheduled events' => [ScheduledEvents::class, ['type', 'driver', 'limit']],
     'option' => [WpOption::class, ['key']],
+    'abilities' => [AbilitiesInfo::class, ['filter']],
 ]);
