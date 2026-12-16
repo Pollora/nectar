@@ -68,5 +68,8 @@ class Nectar extends Server
         parent::boot();
 
         $this->tools = [...$this->tools, ...self::INSPECTION_TOOLS];
+
+        // The default page of laravel/mcp holds 15 tools: a client that does not follow the cursor would miss one.
+        $this->defaultPaginationLength = $this->maxPaginationLength;
     }
 }

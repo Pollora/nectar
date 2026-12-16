@@ -55,3 +55,17 @@ it('has correct server metadata', function () {
     expect($name)->toBe('Pollora Nectar');
     expect($version)->toBe('1.1.1');
 });
+
+it('lists every tool on the first page', function (): void {
+    $sent = [];
+    $transport = Mockery::mock(Transport::class)->shouldIgnoreMissing();
+    $transport->shouldReceive('send')->andReturnUsing(function (string $message) use (&$sent): void {
+        $sent[] = json_decode($message, true);
+    });
+
+    $server = new Nectar($transport);
+    $server->start();
+    $server->handle('{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}');
+
+    expect($sent[0]['result']['tools'] ?? $sent[0])->toHaveCount(16);
+});
