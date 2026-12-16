@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Laravel\Mcp\Server\Contracts\Transport;
 use Pollora\Nectar\Mcp\Nectar;
 use Pollora\Nectar\Mcp\Tools\AbilitiesInfo;
 use Pollora\Nectar\Mcp\Tools\ActiveThemeInfo;
@@ -20,10 +21,11 @@ use Pollora\Nectar\Mcp\Tools\WordPressInfo;
 use Pollora\Nectar\Mcp\Tools\WordPressRoutes;
 use Pollora\Nectar\Mcp\Tools\WpOption;
 
-it('registers all 16 tools', function () {
-    $reflection = new ReflectionClass(Nectar::class);
-    $property = $reflection->getProperty('tools');
-    $tools = $property->getDefaultValue();
+it('serves all 16 tools once started', function () {
+    $server = new Nectar(Mockery::mock(Transport::class)->shouldIgnoreMissing());
+    $server->start();
+
+    $tools = (new ReflectionProperty(Nectar::class, 'tools'))->getValue($server);
 
     expect($tools)->toHaveCount(16)
         ->toContain(PolloraStatus::class)

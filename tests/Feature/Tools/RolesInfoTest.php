@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Artisan;
 use Pollora\Nectar\Mcp\Nectar;
+use Pollora\Nectar\Mcp\Support\PolloraCommand;
 use Pollora\Nectar\Mcp\Tools\RolesInfo;
 use Pollora\Role\Domain\Contracts\RoleStoreInterface;
 use Pollora\Role\Infrastructure\Laravel\Console\RoleDumpCommand;
@@ -59,4 +60,26 @@ it('reports a command that fails', function (): void {
     Artisan::command('pollora:roles:list {--json}', fn () => throw new RuntimeException('secret=abc'));
 
     Nectar::tool(RolesInfo::class)->assertHasErrors(['The roles could not be read: secret=[masqué]']);
+});
+
+it('answers the roles and the differences line by line, trimmed', function (): void {
+    fakeRolesList('[{"slug":"editor"}]');
+    Artisan::command('pollora:roles:dump {--force}', function (): void {
+        $this->line('   librarian added   ');
+        $this->line('');
+        $this->line('editor changed');
+    });
+
+    expect(inspectionPayload(RolesInfo::class))->toBe([
+        'available' => true,
+        'count' => 1,
+        'roles' => [['slug' => 'editor']],
+        'database_differences' => ['librarian added', 'editor changed'],
+    ]);
+});
+
+it('trims what a command prints', function (): void {
+    fakeRolesList("\n  [] \n");
+
+    expect(PolloraCommand::output('pollora:roles:list', ['--json' => true]))->toBe('[]');
 });

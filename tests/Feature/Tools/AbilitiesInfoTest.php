@@ -142,3 +142,35 @@ it('keeps listing abilities when discovery knows none of them', function (): voi
         ->assertOk()
         ->assertSee(['core/get-site-info', '"declared_by":null']);
 });
+
+it('answers the whole description of each ability, past the entries it skips', function (): void {
+    $GLOBALS['nectar_test_abilities'] = [
+        fakeAbility('core/other'),
+        fakeAbility(''),
+        fakeAbility('shop/list-books', ['type' => 'object'], ['annotations' => ['readonly' => true], 'show_in_rest' => false]),
+    ];
+    fakeDiscoveredAbilities([
+        'not an item',
+        ['class' => null, 'attribute' => null],
+        discoveredAbility('App\\Abilities\\Nameless', ''),
+        discoveredAbility('App\\Abilities\\ListBooks', 'shop/list-books'),
+        discoveredAbility('App\\Abilities\\Broken', 'shop/broken'),
+    ]);
+
+    expect(inspectionPayload(AbilitiesInfo::class, ['filter' => 'shop/']))->toBe([
+        'available' => true,
+        'pollora_ability_module' => false,
+        'count' => 1,
+        'abilities' => ['shop/list-books' => [
+            'label' => 'Label of shop/list-books',
+            'description' => 'Description',
+            'category' => 'content',
+            'declared_by' => 'App\\Abilities\\ListBooks',
+            'annotations' => ['readonly' => true],
+            'show_in_rest' => false,
+            'input_schema' => ['type' => 'object'],
+            'output_schema' => [],
+        ]],
+        'declared_but_not_registered' => ['shop/broken' => 'App\\Abilities\\Broken'],
+    ])->and(inspectionPayload(AbilitiesInfo::class)['count'])->toBe(2);
+});

@@ -51,3 +51,13 @@ it('reports a command that fails', function (): void {
 
     Nectar::tool(MetaInfo::class)->assertHasErrors(['pollora:meta:list failed: token=[masqué]']);
 });
+
+it('answers a schema without a list of meta as it is', function (): void {
+    fakeMetaList(['schemas' => [['class' => 'App\\Meta\\Empty']], 'refused' => []]);
+
+    expect(inspectionPayload(MetaInfo::class))->toBe([
+        'available' => true,
+        'schemas' => [['class' => 'App\\Meta\\Empty']],
+        'refused' => [],
+    ]);
+});

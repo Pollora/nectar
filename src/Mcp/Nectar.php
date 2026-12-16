@@ -26,11 +26,23 @@ use Pollora\Nectar\Mcp\Tools\WpOption;
 
 class Nectar extends Server
 {
+    /**
+     * The tools added since 1.9.3, appended on boot: changing the default value of the
+     * protected `$tools` would break a class that extends this server.
+     */
+    private const array INSPECTION_TOOLS = [
+        AbilitiesInfo::class,
+        PolloraDoctor::class,
+        BlocksInfo::class,
+        MetaInfo::class,
+        RolesInfo::class,
+    ];
+
     protected string $name = 'Pollora Nectar';
 
     protected string $version = '1.1.1';
 
-    protected string $instructions = 'Pollora Nectar provides WordPress and Pollora-specific development tools. Use these tools to inspect WordPress configuration, registered post types, taxonomies, hooks, routes, the active theme, abilities, blocks, typed meta, roles, and the health checks of pollora:doctor. These tools complement Laravel Boost with WordPress/Pollora context. Upgrade prompts are available when a newer Pollora version is detected.';
+    protected string $instructions = 'Pollora Nectar provides WordPress and Pollora-specific development tools. Use these tools to inspect WordPress configuration, registered post types, taxonomies, hooks, routes, and the active theme. These tools complement Laravel Boost with WordPress/Pollora context. Upgrade prompts are available when a newer Pollora version is detected.';
 
     protected array $tools = [
         PolloraStatus::class,
@@ -44,15 +56,17 @@ class Nectar extends Server
         ModulesInfo::class,
         ScheduledEvents::class,
         WpOption::class,
-        AbilitiesInfo::class,
-        PolloraDoctor::class,
-        BlocksInfo::class,
-        MetaInfo::class,
-        RolesInfo::class,
     ];
 
     protected array $prompts = [
         UpgradePolloraV13::class,
         UpgradePolloraV1332::class,
     ];
+
+    protected function boot(): void
+    {
+        parent::boot();
+
+        $this->tools = [...$this->tools, ...self::INSPECTION_TOOLS];
+    }
 }

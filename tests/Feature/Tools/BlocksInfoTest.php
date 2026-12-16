@@ -58,3 +58,22 @@ it('reports a discovery that fails', function (): void {
 
     Nectar::tool(BlocksInfo::class)->assertHasErrors(['The blocks could not be read: token=[masqué]']);
 });
+
+it('answers each block once, past what is not a module or a block.json', function (): void {
+    File::put($this->root.'/resources/views/blocks/hero/a.json', '{}');
+    fakeProjectModules([new stdClass, new ProjectModule('theme', 'buzz', $this->root, 'hot', 'build')]);
+
+    $payload = inspectionPayload(BlocksInfo::class);
+
+    expect($payload['available'])->toBeTrue()
+        ->and($payload['count'])->toBe(2)
+        ->and($payload['blocks'][0])->toBe([
+            'name' => 'demo/hero',
+            'title' => 'Hero',
+            'source' => 'theme buzz',
+            'file' => 'nectar-blocks-theme/resources/views/blocks/hero/block.json',
+            'deprecated_location' => false,
+            'dynamic' => true,
+            'registered' => false,
+        ]);
+});

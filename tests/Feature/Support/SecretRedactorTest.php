@@ -55,3 +55,23 @@ it('does not erase ordinary words and class names held under a name that only lo
 
     expect(SecretRedactor::fromApplication()->text($text))->toBe($text);
 });
+
+it('masks a secret of six characters, from the server environment and from a WordPress constant', function (): void {
+    config(['mail.mailers.smtp.password' => 'abc123']);
+    $_SERVER['NECTAR_TEST_SECRET'] = 'from-the-server';
+    defined('NONCE_SALT') || define('NONCE_SALT', 'salt-from-wordpress');
+
+    $text = SecretRedactor::fromApplication()->text('abc123 from-the-server '.NONCE_SALT);
+    unset($_SERVER['NECTAR_TEST_SECRET']);
+
+    expect($text)->toBe('[masqué] [masqué] [masqué]');
+});
+
+it('masks the longest secret first, so that no part of it is left', function (): void {
+    config([
+        'services.short.secret' => 'abcdef',
+        'services.long.secret' => 'abcdef-and-the-rest',
+    ]);
+
+    expect(SecretRedactor::fromApplication()->text('abcdef-and-the-rest'))->toBe('[masqué]');
+});
