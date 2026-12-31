@@ -38,9 +38,7 @@ it('reports an unknown framework version when composer.lock does not list the fr
 it('reports discovery as not cached when there is no location to cache', function (): void {
     app()->instance(DiscoveryManager::class, FakeDiscovery::manager());
 
-    $cache = Mockery::mock(DiscoveryCacheManager::class);
-    $cache->shouldReceive('isCacheEnabled')->andReturn(true);
-    app()->instance(DiscoveryCacheManager::class, $cache);
+    app()->instance(DiscoveryCacheManager::class, discoveryCacheStub(enabled: true));
 
     expect(polloraStatusPayload()['discovery_cached'])->toBeFalse();
 });
@@ -48,9 +46,7 @@ it('reports discovery as not cached when there is no location to cache', functio
 it('reports discovery as not cached when the framework predates the cache checks', function (): void {
     app()->instance(DiscoveryManager::class, FakeDiscovery::manager());
 
-    $cache = Mockery::mock(DiscoveryCacheManager::class);
-    $cache->shouldReceive('isCacheEnabled')->andThrow(new Error('Call to undefined method'));
-    app()->instance(DiscoveryCacheManager::class, $cache);
+    app()->instance(DiscoveryCacheManager::class, discoveryCacheStub(enabled: new Error('Call to undefined method')));
 
     expect(polloraStatusPayload()['discovery_cached'])->toBeFalse();
 });
