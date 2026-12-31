@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts `pollora/discovery` 0.4, which makes its cache manager `final` behind `DiscoveryCacheManagerInterface`. `pollora_status` still asks the container for the implementation, which stays bound; only the tests changed, as a final class cannot be mocked.
+
 ## [1.10.0] - 2026-12-18
 
 ### Added

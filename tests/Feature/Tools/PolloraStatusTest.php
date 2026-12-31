@@ -58,10 +58,7 @@ function discoveryCacheReporting(bool $enabled, ?array $missing): void
 
     app()->instance(DiscoveryManager::class, FakeDiscovery::manager(locations: [$location]));
 
-    $cache = Mockery::mock(DiscoveryCacheManager::class);
-    $cache->shouldReceive('isCacheEnabled')->andReturn($enabled);
-    $cache->shouldReceive('classesMissingFromCache')->with($location)->andReturn($missing);
-    app()->instance(DiscoveryCacheManager::class, $cache);
+    app()->instance(DiscoveryCacheManager::class, discoveryCacheStub($enabled, $missing, $location));
 }
 
 it('reports discovery as cached when the cache holds every class on disk', function (): void {

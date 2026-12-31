@@ -59,10 +59,9 @@ it('writes the PHP version as three numbers separated by dots', function (): voi
 it('does not read the discovery cache when the discovery manager is not bound', function (): void {
     app()->offsetUnset(DiscoveryManager::class);
 
-    $cache = Mockery::mock(DiscoveryCacheManager::class);
-    $cache->shouldNotReceive('isCacheEnabled');
-    $cache->shouldNotReceive('classesMissingFromCache');
+    $cache = discoveryCacheStub();
     app()->instance(DiscoveryCacheManager::class, $cache);
 
-    expect(polloraStatusMutationPayload()['discovery_cached'])->toBeFalse();
+    expect(polloraStatusMutationPayload()['discovery_cached'])->toBeFalse()
+        ->and($cache->calls)->toBe([]);
 });
